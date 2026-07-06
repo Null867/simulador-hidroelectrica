@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simulador - Central Hidroeléctrica</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--========================-->
+<!-- FONDO -->
+<!--========================-->
+
+<div class="background"></div>
+
+<!--========================-->
+<!-- HEADER -->
+<!--========================-->
+
+<header class="header">
+
+    <div class="logo">
+
+        <img src="assets/img/logo.png" alt="Logo">
+
+        <div>
+
+            <h3>SIMULADOR</h3>
+
+            <h1>CENTRAL HIDROELÉCTRICA</h1>
+
+        </div>
+
+    </div>
+
+    <div class="titulo">
+
+        <h2>
+
+        </h2>
+
+        </p>
+
+    </div>
+
+    <div class="panel-superior">
+
+        <div class="reloj">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <span id="hora">
+
+                00:00:00
+
+            </span>
+
+        </div>
+
+        <div class="fecha">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span id="fecha">
+
+                --/--/----
+
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!--========================-->
+<!-- CONTENEDOR PRINCIPAL -->
+<!--========================-->
+
+<main class="contenedor">
+
+<!--========================-->
+<!-- PANEL IZQUIERDO -->
+<!--========================-->
+
+<section class="panel-izquierdo">
+
+<div class="panel-titulo">
+
+<i class="fa-solid fa-diagram-project"></i>
+
+<h2>
+
+Diagrama de Estados
+
+</h2>
+
+</div>
+
+<div class="panel-diagrama"><!--================================-->
+<!-- MAQUINA DE ESTADOS -->
+<!--================================-->
+
+<div class="maquina-estados">
+
+    <!-- APAGADO -->
+
+    <div class="estado" id="apagado">
+
+        <div class="circulo">
+
+            <i class="fa-solid fa-power-off"></i>
+
+        </div>
+
+        <h3>APAGADO</h3>
+
+    </div>
+
+    <div class="linea horizontal"></div>
+
+    <div class="flecha derecha"></div>
+
+    <!-- ARRANQUE -->
+
+    <div class="estado" id="arranque">
+
+        <div class="circulo">
+
+            <i class="fa-solid fa-gears"></i>
+
+        </div>
+
+        <h3>ARRANQUE</h3>
+
+    </div>
+
+    <div class="linea vertical"></div>
+
+    <div class="flecha abajo"></div>
+
+    <!-- ESTABLE -->
+
+    <div class="estado" id="estable">
+
+        <div class="circulo">
+
+            <i class="fa-solid fa-bolt"></i>
+
+        </div>
+
+        <h3>ESTABLE</h3>
+
+    </div>
+
+    <div class="linea diagonal1"></div>
+
+    <div class="linea diagonal2"></div>
+
+    <!-- ALERTA -->
+
+    <div class="estado" id="alerta">
+
+        <div class="circulo">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+        <h3>ALERTA</h3>
+
+    </div>
+
+    <!-- FRENADO -->
+
+    <div class="estado" id="frenado">
+
+        <div class="circulo">
+
+            <i class="fa-solid fa-hand"></i>
+
+        </div>
+
+        <h3>FRENADO</h3>
+
+    </div>
+
+</div>
+
+<!--================================-->
+<!-- ESTADO ACTUAL -->
+<!--================================-->
+
+<div class="estado-actual">
+
+    <h2>
+
+        Estado Actual
+
+    </h2>
+
+    <div id="estadoActual">
+
+        APAGADO
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================================-->
+<!-- PANEL DERECHO -->
+<!--================================-->
+
+<aside class="panel-derecho">
+
+<div class="panel-titulo">
+
+<i class="fa-solid fa-sliders"></i>
+
+<h2>
+
+Panel de Control
+
+</h2>
+
+</div><!--================================-->
+<!-- BOTONES -->
+<!--================================-->
+
+<div class="panel-botones">
+
+<button id="btnEncender">
+
+<i class="fa-solid fa-power-off"></i>
+
+Encender
+
+</button>
+
+<button id="btnEstable">
+
+<i class="fa-solid fa-play"></i>
+
+Operación Normal
+
+</button>
+
+<button id="btnAlerta">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+Generar Alerta
+
+</button>
+
+<button id="btnFrenado">
+
+<i class="fa-solid fa-octagon-exclamation"></i>
+
+Frenado Emergencia
+
+</button>
+
+<button id="btnApagar">
+
+<i class="fa-solid fa-stop"></i>
+
+Apagar Sistema
+
+</button>
+
+</div>
+
+<!--================================-->
+<!-- SENSORES -->
+<!--================================-->
+
+<div class="panel-titulo">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h2>
+
+Sensores
+
+</h2>
+
+</div>
+
+<div class="sensores">
+
+<div class="sensor">
+
+<div class="sensor-header">
+
+<i class="fa-solid fa-gauge-high"></i>
+
+<span>
+
+Velocidad
+
+</span>
+
+</div>
+
+<h2 id="velocidad">
+
+0 RPM
+
+</h2>
+
+<div class="barra">
+
+<div id="barraVelocidad"></div>
+
+</div>
+
+</div>
+
+<div class="sensor">
+
+<div class="sensor-header">
+
+<i class="fa-solid fa-droplet"></i>
+
+<span>
+
+Presión
+
+</span>
+
+</div>
+
+<h2 id="presion">
+
+0 BAR
+
+</h2>
+
+<div class="barra">
+
+<div id="barraPresion"></div>
+
+</div>
+
+</div>
+
+<div class="sensor">
+
+<div class="sensor-header">
+
+<i class="fa-solid fa-water"></i>
+
+<span>
+
+Caudal
+
+</span>
+
+</div>
+
+<h2 id="caudal">
+
+0 m³/s
+
+</h2>
+
+<div class="barra">
+
+<div id="barraCaudal"></div>
+
+</div>
+
+</div>
+
+<div class="sensor">
+
+<div class="sensor-header">
+
+<i class="fa-solid fa-temperature-three-quarters"></i>
+
+<span>
+
+Temperatura
+
+</span>
+
+</div>
+
+<h2 id="temperatura">
+
+20 °C
+
+</h2>
+
+<div class="barra">
+
+<div id="barraTemperatura"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--================================-->
+<!-- REGISTRO -->
+<!--================================-->
+
+<div class="panel-titulo">
+
+<i class="fa-solid fa-clipboard-list"></i>
+
+<h2>
+
+Registro del Sistema
+
+</h2>
+
+</div>
+
+<div id="registro">
+
+<p>
+
+Sistema iniciado correctamente.
+
+</p>
+
+</div>
+
+</aside>
+
+</main><!--================================-->
+<!-- INFORMACIÓN DEL PROYECTO -->
+<!--================================-->
+
+<section class="informacion">
+
+    <div class="card-info">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <h3>
+
+            Proyecto Académico
+
+        </h3>
+
+        <p>
+
+            Simulación de una máquina de estados para una central hidroeléctrica.
+            
+
+        </p>
+
+    </div>
+
+    <div class="card-info">
+
+        <i class="fa-solid fa-user-graduate"></i>
+
+        <h3>
+
+            Desarrollado por
+
+        </h3>
+
+        <p>
+
+            MTHS_4o4
+
+        </p>
+
+    </div>
+
+    <div class="card-info">
+
+        <i class="fa-solid fa-code"></i>
+
+        <h3>
+
+            Tecnologías
+
+        </h3>
+
+        <p>
+
+            HTML5 · CSS3 · JavaScript
+
+        </p>
+
+    </div>
+
+</section>
+
+<!--================================-->
+<!-- FOOTER -->
+<!--================================-->
+
+<footer class="footer">
+
+    <div class="footer-left">
+
+        <i class="fa-solid fa-water"></i>
+
+        <span>
+
+            Simulador de Central Hidroeléctrica
+
+        </span>
+
+    </div>
+
+    <div class="footer-center">
+
+        © 2026 - Proyecto de MTHS_4o4
+
+    </div>
+
+    <div class="footer-right">
+
+        <a href="https://github.com" target="_blank">
+
+            <i class="fa-brands fa-github"></i>
+
+            GitHub
+
+        </a>
+
+    </div>
+
+</footer>
+
+<!--================================-->
+<!-- SCRIPTS -->
+<!--================================-->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

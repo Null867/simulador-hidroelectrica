@@ -1,0 +1,1272 @@
+/*=========================================
+    RESET
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    min-height:100vh;
+
+    background:#07131f;
+
+    color:#ffffff;
+
+    overflow-x:hidden;
+
+}
+
+/*=========================================
+    FONDO
+=========================================*/
+
+.background{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+
+    linear-gradient(rgba(3,18,34,.90),
+    rgba(2,14,26,.92)),
+
+    url("assets/img/fondo.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    z-index:-1;
+
+}
+
+/*=========================================
+    HEADER
+=========================================*/
+
+.header{
+
+    width:100%;
+
+    height:90px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 50px;
+
+    background:rgba(7,20,35,.75);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:2px solid #00cfff;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.logo img{
+
+    width:70px;
+
+    height:70px;
+
+    object-fit:contain;
+
+    display:block;
+
+}
+
+.logo h3{
+
+    color:#61dbff;
+
+    letter-spacing:3px;
+
+    font-size:13px;
+
+}
+
+.logo h1{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+.titulo{
+
+    text-align:center;
+
+}
+
+.titulo h2{
+
+    color:#5ce7ff;
+
+    font-size:30px;
+
+}
+
+.titulo p{
+
+    margin-top:5px;
+
+    color:#d8d8d8;
+
+}
+
+.panel-superior{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.reloj,
+.fecha{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(0,255,255,.25);
+
+}
+
+.reloj i,
+.fecha i{
+
+    color:#00d5ff;
+
+}
+
+/*=========================================
+    CONTENEDOR PRINCIPAL
+=========================================*/
+
+.contenedor{
+
+    width:95%;
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:30px;
+
+}
+
+/*=========================================
+    PANELES
+=========================================*/
+
+.panel-izquierdo,
+.panel-derecho{
+
+    background:rgba(8,18,35,.75);
+
+    border-radius:20px;
+
+    border:1px solid rgba(0,255,255,.20);
+
+    backdrop-filter:blur(15px);
+
+    padding:25px;
+
+}
+
+/*=========================================
+    TITULOS
+=========================================*/
+
+.panel-titulo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.panel-titulo i{
+
+    color:#00d5ff;
+
+    font-size:28px;
+
+}
+
+.panel-titulo h2{
+
+    color:#ffffff;
+
+    font-size:28px;
+
+}/*=========================================
+    DIAGRAMA
+=========================================*/
+
+.panel-diagrama{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:30px;
+
+}
+
+.maquina-estados{
+
+    position:relative;
+
+    width:700px;
+
+    height:550px;
+
+}
+
+/*=========================================
+    ESTADOS
+=========================================*/
+
+.estado{
+
+    position:absolute;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    transition:.35s;
+
+}
+
+.estado h3{
+
+    margin-top:15px;
+
+    font-size:18px;
+
+    letter-spacing:1px;
+
+}
+
+.circulo{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    color:white;
+
+    background:#13283b;
+
+    border:3px solid #00d5ff;
+
+    box-shadow:
+
+    0 0 15px rgba(0,213,255,.5);
+
+}
+
+/*=========================================
+    POSICIÓN DE LOS ESTADOS
+=========================================*/
+
+#apagado{
+
+    top:20px;
+
+    left:40px;
+
+}
+
+#arranque{
+
+    top:20px;
+
+    right:40px;
+
+}
+
+#estable{
+
+    top:220px;
+
+    left:300px;
+
+}
+
+#alerta{
+
+    bottom:20px;
+
+    left:120px;
+
+}
+
+#frenado{
+
+    bottom:20px;
+
+    right:120px;
+
+}
+
+/*=========================================
+    EFECTOS
+=========================================*/
+
+.estado:hover{
+
+    transform:scale(1.08);
+
+}
+
+.estado:hover .circulo{
+
+    box-shadow:
+
+    0 0 20px #00d5ff,
+
+    0 0 40px #00d5ff,
+
+    0 0 60px rgba(0,213,255,.6);
+
+}
+
+.estado.activo .circulo{
+
+    background:#00bfff;
+
+    color:#061521;
+
+    border-color:white;
+
+    box-shadow:
+
+    0 0 25px cyan,
+
+    0 0 50px cyan,
+
+    0 0 80px cyan;
+
+}
+
+/*=========================================
+    LÍNEAS
+=========================================*/
+
+.linea{
+
+    position:absolute;
+
+    background:#00d5ff;
+
+    opacity:.5;
+
+}
+
+.horizontal{
+
+    width:170px;
+
+    height:4px;
+
+    top:70px;
+
+    left:145px;
+
+}
+
+.vertical{
+
+    width:4px;
+
+    height:120px;
+
+    top:125px;
+
+    left:348px;
+
+}
+
+.diagonal1{
+
+    width:180px;
+
+    height:4px;
+
+    transform:rotate(145deg);
+
+    top:340px;
+
+    left:150px;
+
+}
+
+.diagonal2{
+
+    width:180px;
+
+    height:4px;
+
+    transform:rotate(35deg);
+
+    top:340px;
+
+    left:370px;
+
+}
+
+/*=========================================
+    FLECHAS
+=========================================*/
+
+.flecha{
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+}
+
+.derecha{
+
+    border-top:10px solid transparent;
+
+    border-bottom:10px solid transparent;
+
+    border-left:18px solid #00d5ff;
+
+    top:62px;
+
+    left:300px;
+
+}
+
+.abajo{
+
+    border-left:10px solid transparent;
+
+    border-right:10px solid transparent;
+
+    border-top:18px solid #00d5ff;
+
+    top:225px;
+
+    left:340px;
+
+}
+
+/*=========================================
+    ESTADO ACTUAL
+=========================================*/
+
+.estado-actual{
+
+    margin-top:40px;
+
+    text-align:center;
+
+}
+
+.estado-actual h2{
+
+    color:#00d5ff;
+
+    margin-bottom:15px;
+
+}
+
+#estadoActual{
+
+    display:inline-block;
+
+    padding:15px 40px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    border-radius:12px;
+
+    background:#10263b;
+
+    border:2px solid #00d5ff;
+
+    box-shadow:0 0 20px rgba(0,213,255,.35);
+
+}/*=========================================
+    PANEL DERECHO
+=========================================*/
+
+.panel-derecho{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+/*=========================================
+    BOTONES
+=========================================*/
+
+.panel-botones{
+
+    display:grid;
+
+    gap:15px;
+
+}
+
+.panel-botones button{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    padding:16px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(135deg,#0099ff,#004d80);
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    border:1px solid rgba(0,255,255,.25);
+
+}
+
+.panel-botones button:hover{
+
+    transform:translateY(-3px);
+
+    background:linear-gradient(135deg,#00cfff,#0077ff);
+
+    box-shadow:
+
+    0 0 20px rgba(0,255,255,.6);
+
+}
+
+.panel-botones button:active{
+
+    transform:scale(.97);
+
+}
+
+.panel-botones i{
+
+    font-size:20px;
+
+}
+
+/*=========================================
+    SENSORES
+=========================================*/
+
+.sensores{
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.sensor{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:15px;
+
+    padding:18px;
+
+    border:1px solid rgba(0,255,255,.18);
+
+}
+
+.sensor-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+
+}
+
+.sensor-header span{
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+}
+
+.sensor-header i{
+
+    color:#00d5ff;
+
+    font-size:22px;
+
+}
+
+.sensor h2{
+
+    margin-bottom:15px;
+
+    color:#00ffcc;
+
+}
+
+/*=========================================
+    BARRAS
+=========================================*/
+
+.barra{
+
+    width:100%;
+
+    height:12px;
+
+    background:#16293a;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+#barraVelocidad,
+#barraPresion,
+#barraCaudal,
+#barraTemperatura{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:30px;
+
+    transition:1s;
+
+}
+
+#barraVelocidad{
+
+    background:#00d5ff;
+
+}
+
+#barraPresion{
+
+    background:#2ecc71;
+
+}
+
+#barraCaudal{
+
+    background:#3498db;
+
+}
+
+#barraTemperatura{
+
+    background:#ff5722;
+
+}
+
+/*=========================================
+    REGISTRO
+=========================================*/
+
+#registro{
+
+    height:220px;
+
+    overflow-y:auto;
+
+    background:#091725;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    border:1px solid rgba(0,255,255,.20);
+
+}
+
+#registro p{
+
+    margin-bottom:10px;
+
+    padding:10px;
+
+    border-left:4px solid #00d5ff;
+
+    background:rgba(255,255,255,.03);
+
+    font-size:14px;
+
+}
+
+#registro::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#registro::-webkit-scrollbar-thumb{
+
+    background:#00d5ff;
+
+    border-radius:20px;
+
+}/*=========================================
+    INFORMACIÓN DEL PROYECTO
+=========================================*/
+
+.informacion{
+
+    width:95%;
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+.card-info{
+
+    background:rgba(8,18,35,.75);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(0,255,255,.20);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.card-info:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+
+    0 0 25px rgba(0,255,255,.35);
+
+}
+
+.card-info i{
+
+    font-size:50px;
+
+    color:#00d5ff;
+
+    margin-bottom:20px;
+
+}
+
+.card-info h3{
+
+    margin-bottom:15px;
+
+    font-size:22px;
+
+}
+
+.card-info p{
+
+    color:#d4d4d4;
+
+    line-height:1.7;
+
+}
+
+/*=========================================
+    FOOTER
+=========================================*/
+
+.footer{
+
+    margin-top:35px;
+
+    padding:25px 40px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#06111d;
+
+    border-top:2px solid #00d5ff;
+
+}
+
+.footer-left,
+.footer-center,
+.footer-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.footer i{
+
+    color:#00d5ff;
+
+}
+
+.footer a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.footer a:hover{
+
+    color:#00d5ff;
+
+}
+
+/*=========================================
+    EFECTOS GENERALES
+=========================================*/
+
+button,
+.estado,
+.card-info,
+.sensor{
+
+    transition:.35s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.estado:hover{
+
+    transform:scale(1.08);
+
+}
+
+.sensor:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.card-info:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/*=========================================
+    GLASSMORPHISM
+=========================================*/
+
+.panel-izquierdo,
+.panel-derecho,
+.card-info{
+
+    box-shadow:
+
+    0 10px 35px rgba(0,0,0,.35);
+
+}
+
+/*=========================================
+    SEPARADORES
+=========================================*/
+
+.panel-titulo{
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    padding-bottom:15px;
+
+}/*=========================================
+    ANIMACIONES
+=========================================*/
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:0 0 10px rgba(0,213,255,.3);
+
+    }
+
+    50%{
+
+        box-shadow:
+        0 0 25px rgba(0,213,255,.8),
+        0 0 45px rgba(0,213,255,.5);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 10px rgba(0,213,255,.3);
+
+    }
+
+}
+
+@keyframes rotar{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes carga{
+
+    from{
+
+        filter:brightness(.9);
+
+    }
+
+    to{
+
+        filter:brightness(1.3);
+
+    }
+
+}
+
+/*=========================================
+    EFECTOS
+=========================================*/
+
+.panel-izquierdo,
+.panel-derecho,
+.card-info,
+.sensor,
+.estado{
+
+    animation:aparecer .8s ease;
+
+}
+
+.estado.activo .circulo{
+
+    animation:glow 2s infinite;
+
+}
+
+.estado.activo h3{
+
+    color:#00ffff;
+
+}
+
+.circulo i{
+
+    transition:.4s;
+
+}
+
+.estado:hover i{
+
+    transform:scale(1.15);
+
+}
+
+#arranque.activo i{
+
+    animation:rotar 2s linear infinite;
+
+}
+
+#barraVelocidad,
+#barraPresion,
+#barraCaudal,
+#barraTemperatura{
+
+    animation:carga 1.5s infinite alternate;
+
+}
+
+/*=========================================
+    SELECCIÓN
+=========================================*/
+
+::selection{
+
+    background:#00d5ff;
+
+    color:#00131d;
+
+}
+
+/*=========================================
+    SCROLL
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#08141f;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#00d5ff;
+
+    border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#00ffff;
+
+}
+
+/*=========================================
+    RESPONSIVE
+=========================================*/
+
+@media(max-width:1200px){
+
+    .contenedor{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .informacion{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .footer{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+}
+
+@media(max-width:900px){
+
+    .header{
+
+        flex-direction:column;
+
+        height:auto;
+
+        gap:20px;
+
+        padding:20px;
+
+    }
+
+    .maquina-estados{
+
+        transform:scale(.8);
+
+        transform-origin:top center;
+
+        height:460px;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .maquina-estados{
+
+        transform:scale(.6);
+
+        height:360px;
+
+    }
+
+    .titulo h2{
+
+        font-size:22px;
+
+    }
+
+    .logo h1{
+
+        font-size:18px;
+
+    }
+
+    .panel-superior{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .maquina-estados{
+
+        transform:scale(.5);
+
+        height:300px;
+
+    }
+
+    .panel-izquierdo,
+    .panel-derecho{
+
+        padding:15px;
+
+    }
+
+}
